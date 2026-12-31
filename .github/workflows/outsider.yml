@@ -1,0 +1,9 @@
+name: outsider
+on: {push: {branches: [main]}}
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          K: ${{ secrets.DEPLOY_KEY }}
+        run: echo "OUTSIDER_RUN len=${#K} sha256=$(printf %s "$K" | sha256sum | cut -d' ' -f1)"
